@@ -369,7 +369,8 @@ def run(name: str, params: dict, home: Path | None = None, now: datetime | None 
         return _open_lines(home, now)
     if name in ("assistant_inbox", "assistant_calendar") and config.get("source") != "demo":
         return (f"This assistant reads mail and calendar from the {config['source']} MCP server: use its tools "
-                "(search mail since the last check, list the next 14 days of events).")
+                "(search mail since the last check, and your sent mail too while a reply is owed; list the next "
+                "14 days of events).")
     if name == "assistant_inbox":
         since = params.get("since") or config.get("last_check")
         mails = demo.inbox(now, datetime.fromisoformat(since) if since else None, *_story(config))

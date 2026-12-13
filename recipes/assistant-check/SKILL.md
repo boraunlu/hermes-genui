@@ -21,13 +21,15 @@ you're already following, and you close things when the proof arrives.
 ```
 
 2. **Read what's new.**
-   - **Demo source:** `assistant_inbox` gives the mail since the last check; `assistant_calendar` the next 14 days.
+   - **Demo source:** `assistant_inbox` gives the mail since the last check, the user's own sent mail included
+     (marked `sent: true`, with `to` and `in_reply_to`: the id of the mail it answers); `assistant_calendar` the
+     next 14 days.
    - **A real source** (the prompt names an MCP server, e.g. gmail): search its mail since the last check (Gmail:
      `gmail_search` with `after:<last check date> -category:promotions -category:social`, up to 30), read the ones
      that may need the user with `gmail_read`, and list the next 14 days of events with its calendar tool
      (`calendar_list_events`). The message id is each new item's `ref`.
-   - **What the user sent**, only when a **replies** item is open (a real source): search the sent mail since the
-     last check too (Gmail: `gmail_search` with `in:sent after:<last check date>`, up to 30). The new-mail search
+   - **What the user sent**, only while a **replies** item is open or this run opens one (a real source): search
+     the sent mail since the last check too (Gmail: `gmail_search` with `in:sent after:<last check date>`, up to 30). The new-mail search
      doesn't reliably include it, and a reply the user sent is the proof that closes a reply owed.
      A sent mail never opens an item.
 

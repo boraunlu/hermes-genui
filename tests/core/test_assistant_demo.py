@@ -41,8 +41,18 @@ def test_act_one_then_two():
     later = NEXT_AT + timedelta(seconds=20)
     second = demo.inbox(later, FRI_0900, ANCHOR, 2, NEXT_AT)
     assert [m["id"] for m in second] == ["xfinity-paid", "dol-renewed", "amazon-delivered", "citylight-late",
-                                         "xfinity-offer"]
+                                         "xfinity-offer", "mom-christmas-reply"]
     assert second[0]["received"] == (NEXT_AT + timedelta(seconds=2)).isoformat()  # in the inbox at once
+
+
+def test_act_two_has_the_users_reply_to_mom_as_sent_mail():
+    """#47: the reply that closes Mom's "reply owed" arrives in act 2, marked as sent and pointing at her mail."""
+    later = NEXT_AT + timedelta(seconds=20)
+    mails = {m["id"]: m for m in demo.inbox(later, FRI_0900, ANCHOR, 2, NEXT_AT)}
+    reply = mails["mom-christmas-reply"]
+    assert reply["sent"] is True and reply["in_reply_to"] == "mom-christmas"
+    assert "linda.collins@mail.example" in reply["to"] and reply["subject"].startswith("Re: Christmas")
+    assert not any(m.get("sent") for i, m in mails.items() if i != "mom-christmas-reply")
 
 
 def test_ids_stable_across_days():

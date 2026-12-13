@@ -346,6 +346,8 @@ def test_assistant_check_reads_sent_mail_so_a_reply_owed_closes():
     steps = text.split("## Steps", 1)[1]
     assert "in:sent after:<last check date>" in steps
     assert "A sent mail never opens an item" in steps
+    assert "or this run opens one" in steps  # a reply sent before the item was tracked still closes it
+    assert "`sent: true`" in steps  # the demo mailbox marks the user's own mail
     calls = [json.loads(s) for s in TEXT_BLOCK.findall(text) if s.lstrip().startswith("{")]
     closes = [i for c in calls if c["tool"] == "assistant_report" for i in c["args"]["items"]
               if i.get("status") == "done"]
