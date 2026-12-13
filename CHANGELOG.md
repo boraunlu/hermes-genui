@@ -52,6 +52,13 @@ All notable changes to this plugin. Versions follow [Semantic Versioning](https:
 - A structured table wider than the chat scrolls sideways inside its card instead of losing its last columns.
 - A table whose headers are all blank draws no empty header row.
 
+### Personal assistant
+
+- **A reply owed closes once you've answered** (#47). With a real mail source, the assistant's check now also reads
+  the mail you sent since its last run, and closes a "reply owed" item when your answer is in the same thread.
+  Before, it read only new incoming mail, so you had to close those items yourself. The sample mailbox shows it
+  too: in its second act your reply to Mom goes out, and her "reply owed" closes.
+
 ## 0.4.0 — boards you keep working on
 
 The biggest release so far, and most of it was built by contributors. Thank you, all of you (see the end).

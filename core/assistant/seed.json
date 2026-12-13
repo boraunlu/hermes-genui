@@ -156,6 +156,17 @@
    "from": "Xfinity <offers@xfinity.example>",
    "subject": "Save $10 a month with autopay",
    "text": "Turn on autopay and paperless billing to save $10 a month on Internet and Mobile."
+  },
+  {
+   "key": "mom-christmas-reply",
+   "act": 2,
+   "after": 12,
+   "sent": true,
+   "in_reply_to": "mom-christmas",
+   "from": "Sam Collins <sam.collins@mail.example>",
+   "to": "Mom <linda.collins@mail.example>",
+   "subject": "Re: Christmas at our place?",
+   "text": "We'd love to come! All four of us will be there on the 24th. I'll bring the pumpkin pie."
   }
  ],
  "events": [
