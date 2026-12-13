@@ -51,7 +51,7 @@ def inbox(now: datetime, since: datetime | None, anchor: date | None = None, act
             received = _at(day, mail["time"], tz)
         else:
             start = (next_at or now).astimezone(tz)
-            received = start + timedelta(seconds=mail["after"])  # in the inbox within seconds of "next"
+            received = start + timedelta(seconds=mail["after"])  # all in the inbox a second after "next"
             day = received.date()
         if received > now or (since is not None and received <= since.astimezone(tz)):
             continue

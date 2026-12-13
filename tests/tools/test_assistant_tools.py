@@ -295,7 +295,8 @@ def test_setup_next_and_reset(tmp_path):
     assert "xfinity-bill" in first and "xfinity-paid" not in first
     call("assistant_report", {"items": [], "summary": "first check"}, home)
     later = NOW.replace(hour=11)
-    assert "Act 2" in call("assistant_setup", {"action": "next"}, home, later)
+    act_two = call("assistant_setup", {"action": "next"}, home, later)
+    assert "Act 2" in act_two and "reply to Mom" in act_two  # the reply that closes her item is named too
     assert memory.load_config(blocks)["demo_act"] == 2
     second = [m["id"] for m in json.loads(call("assistant_inbox", {}, home, later.replace(hour=12)))]
     assert second[0] == "xfinity-paid" and "xfinity-bill" not in second

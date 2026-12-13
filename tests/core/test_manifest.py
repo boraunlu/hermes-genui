@@ -90,8 +90,10 @@ def test_the_photo_keys_are_optional_secrets_in_the_settings_form():
             continue
         if "    type: str\n" in body:
             assert key == "advanced_rendering", key  # a behaviour setting with two choices, not a key
-            assert "    default: off\n" in body
-            assert '    choices: ["off", "on"]\n' in body  # quoted: bare off/on are YAML booleans
+            # Both quoted: bare off/on are YAML booleans, and a default of false matches no choice, so the
+            # settings form shows an empty dropdown.
+            assert '    default: "off"\n' in body
+            assert '    choices: ["off", "on"]\n' in body
             assert "env:" not in body
             continue
         assert "    type: secret\n" in body, key

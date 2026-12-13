@@ -96,7 +96,7 @@ savings goal. The `calculator` block does the maths live as sliders move; never 
 
 ## When a widget helps
 
-Mention a widget only when advanced rendering is On (Settings > Rendering, experimental). Then a small `widget` beside the calculator can do what the calculator can't: a warning that appears for one range of the sliders, or a button that applies a choice locally. Keep the calculator for the maths and ordinary blocks for the rest; a full tool with loops or years of rows belongs on a page.
+Mention a widget only when advanced rendering is On (Settings > Plugins > hermes-genui, experimental). Then a small `widget` beside the calculator can do what the calculator can't: a warning that appears for one range of the sliders, or a button that applies a choice locally. Keep the calculator for the maths and ordinary blocks for the rest; a full tool with loops or years of rows belongs on a page.
 
 ## Rules
 

@@ -22,12 +22,13 @@ provides_hooks: [pre_llm_call, post_tool_call, transform_llm_output]
 config_schema:
   advanced_rendering:
     type: str
-    default: off
+    default: "off"
     label: Advanced rendering
     description: >-
       Off keeps the widget block away from the model. On (experimental) checks a model's first widget before it draws
       and answers in text when the check fails. Meant for small interactive cards, best with the most capable models.
-    # Quoted: YAML 1.1 reads bare off/on as booleans, which the settings form cannot save as strings.
+    # Quoted, the default too: YAML 1.1 reads bare off/on as booleans, which the settings form cannot save as
+    # strings, and a default of false matches no choice, so the dropdown showed empty.
     choices: ["off", "on"]
   prompt_button:
     type: bool

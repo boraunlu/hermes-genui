@@ -299,8 +299,9 @@ def _setup(params: dict, home: Path, now: datetime) -> str:
         if action == "next":
             config.update(demo_act=2, demo_next_at=now.isoformat())
             memory.save_config(config, blocks)
-            return ("Act 2 is arriving in the sample inbox now: a payment, a renewal, a delivery, a late fee and a "
-                    "promo. Run the assistant's check now (cronjob_manage run with its id) to see Today change.")
+            return ("Act 2 is in the sample inbox now: a payment, a renewal, a delivery, a late fee, a promo, and "
+                    "your reply to Mom in sent mail. Run the assistant's check now (cronjob_manage run with its id) to "
+                    "see Today change.")
         memory.clear(blocks)
         memory.save_config({**config, "demo_anchor": now.date().isoformat(), "demo_act": 1, "last_check": None,
                             "demo_next_at": None, "demo_reset_at": now.isoformat()}, blocks)

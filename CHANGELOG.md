@@ -13,7 +13,7 @@ All notable changes to this plugin. Versions follow [Semantic Versioning](https:
 
 - **✦ in the message box** opens a list in two tabs: **Recipes** and **My prompts** (ones you pasted and saved, the
   same on every device). **Use prompt** puts the text in the message box; it never sends. "Show ✦ prompt ideas in the
-  message box", beside the plugin's other settings in Settings → Plugins → Hermes GenUI, turns the button off or on.
+  message box", beside the plugin's other settings in Settings → Plugins → hermes-genui, turns the button off or on.
 - **Recipes:** eight whole-board prompts, one per use case (Trip planner, Stock deep-dive, Compare & pick, My week,
   Learn a topic, Loan what-if, Habit tracker, Research report), each with ⓘ details and suggestion buttons.
 - **Preview:** on a wide window the list has two panes: hover a row (or use ↑↓) and its preview shows beside it, with
@@ -58,6 +58,8 @@ All notable changes to this plugin. Versions follow [Semantic Versioning](https:
   the mail you sent since its last run, and closes a "reply owed" item when your answer is in the same thread.
   Before, it read only new incoming mail, so you had to close those items yourself. The sample mailbox shows it
   too: in its second act your reply to Mom goes out, and her "reply owed" closes.
+- **The sample mailbox's second act arrives all at once.** Its mail used to trickle in over 12 seconds, so the check
+  you run straight after missed the late fee, the promo and your reply to Mom until the next check, half an hour on.
 
 ## 0.4.0 — boards you keep working on
 
