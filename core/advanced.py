@@ -26,19 +26,18 @@ SETTING = "advanced_rendering"
 MODES = ("off", "on")
 DEFAULT_MODE = "off"
 
-# The setting is on the plugin's own page in Hermes's settings: Settings → Plugins → hermes-genui.
-SWITCH_OFF = ("Advanced rendering stays off for this model. Turn it on in Settings → Plugins → hermes-genui only if "
-              "you want to retry.")
+# The setting is on the plugin's own page in Hermes's settings, and a terminal reaches it on any host.
+WHERE = "Settings → Plugins → hermes-genui (or `hermes plugins config hermes-genui` in a terminal)"
+WHERE_PLAIN = WHERE.replace("→", ">")
+SWITCH_OFF = f"Advanced rendering stays off for this model. Turn it on in {WHERE} only if you want to retry."
 # A tool result can reach a terminal or a chat app that shows the arrow badly: the same words without it.
-SWITCH_OFF_PLAIN = ("Advanced rendering stays off for this model. Turn it on in Settings > Plugins > hermes-genui only "
-                    "if you want to retry.")
+SWITCH_OFF_PLAIN = SWITCH_OFF.replace(WHERE, WHERE_PLAIN)
 GATE_FALLBACK = ("Not drawn. This model did not produce a valid advanced block. Turn off advanced rendering in "
-                 "Settings → Plugins → hermes-genui, or fix the fields named above.")
-GATE_FALLBACK_PLAIN = ("Not drawn. This model did not produce a valid advanced block. Turn off advanced rendering in "
-                       "Settings > Plugins > hermes-genui, or fix the fields named above.")
+                 f"{WHERE}, or fix the fields named above.")
+GATE_FALLBACK_PLAIN = GATE_FALLBACK.replace(WHERE, WHERE_PLAIN)
 OFF_REFUSAL = "Not drawn. " + SWITCH_OFF_PLAIN
-CAPABILITY_FAIL_TAIL = ("No block was drawn. Turn off advanced rendering in Settings > Plugins > hermes-genui if "
-                        "this model keeps missing the contract.")
+CAPABILITY_FAIL_TAIL = (f"No block was drawn. Turn off advanced rendering in {WHERE_PLAIN} if this model keeps "
+                        "missing the contract.")
 
 _CONFIG = [lambda key, default=None: default]
 # Where a profile keeps the gate, beside its boards under the Hermes home (the store's pattern, without its blocks/).

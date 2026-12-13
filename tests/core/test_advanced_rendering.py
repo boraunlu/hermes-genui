@@ -87,6 +87,11 @@ def test_filter_menu_leaves_a_menu_without_a_widget_alone():
     assert advanced.filter_menu(menu) == menu
 
 
+def texts_with_a_where():
+    return (advanced.SWITCH_OFF, advanced.SWITCH_OFF_PLAIN, advanced.GATE_FALLBACK, advanced.GATE_FALLBACK_PLAIN,
+            advanced.CAPABILITY_FAIL_TAIL)
+
+
 def test_the_refusal_texts_name_the_setting_and_avoid_arrows_in_plain_text():
     assert "Advanced rendering" in advanced.SWITCH_OFF
     # The setting lives on the plugin's own Settings page; Hermes has no Settings → Rendering page.
@@ -94,6 +99,8 @@ def test_the_refusal_texts_name_the_setting_and_avoid_arrows_in_plain_text():
         assert "Settings → Plugins → hermes-genui" in text, text
     for text in (advanced.SWITCH_OFF_PLAIN, advanced.GATE_FALLBACK_PLAIN, advanced.CAPABILITY_FAIL_TAIL):
         assert "Settings > Plugins > hermes-genui" in text, text
+    for text in texts_with_a_where():  # a host without the settings page still has a terminal
+        assert "`hermes plugins config hermes-genui`" in text, text
     assert "→" not in advanced.SWITCH_OFF_PLAIN
     texts = (advanced.SWITCH_OFF, advanced.SWITCH_OFF_PLAIN, advanced.GATE_FALLBACK, advanced.GATE_FALLBACK_PLAIN,
              advanced.CAPABILITY_FAIL_TAIL)
