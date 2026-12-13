@@ -1,10 +1,10 @@
 """The Advanced rendering setting and the per-model capability gate (#64, #68).
 
-Settings > Rendering has two values: `off` (the default) refuses every widget, and `on` (experimental) checks the
-first widget from each model before anything is drawn and answers in text when that check fails. The setting is read
-on every call, so switching it off takes effect at once. The gate is local and deterministic: it runs the same
-checker as show_blocks, stores nothing but a model id, its last pass or fail and a count, and never calls a model or
-the network.
+Advanced rendering (Settings > Plugins > hermes-genui) has two values: `off` (the default) refuses every widget,
+and `on` (experimental) checks the first widget from each model before anything is drawn and answers in text when
+that check fails. The setting is read on every call, so switching it off takes effect at once. The gate is local and
+deterministic: it runs the same checker as show_blocks, stores nothing but a model id, its last pass or fail and a
+count, and never calls a model or the network.
 
 A cached failure is a decision, not a score: after a failed sample, every later widget from that model is refused
 until the user turns Advanced rendering on again, or a later check_render_capability call passes.
@@ -26,18 +26,19 @@ SETTING = "advanced_rendering"
 MODES = ("off", "on")
 DEFAULT_MODE = "off"
 
-SWITCH_OFF = ("Advanced rendering stays off for this model. Turn it on in Settings → Rendering only if you want to "
-              "retry.")
+# The setting is on the plugin's own page in Hermes's settings: Settings → Plugins → hermes-genui.
+SWITCH_OFF = ("Advanced rendering stays off for this model. Turn it on in Settings → Plugins → hermes-genui only if "
+              "you want to retry.")
 # A tool result can reach a terminal or a chat app that shows the arrow badly: the same words without it.
-SWITCH_OFF_PLAIN = ("Advanced rendering stays off for this model. Turn it on in Settings > Rendering only if you want "
-                    "to retry.")
+SWITCH_OFF_PLAIN = ("Advanced rendering stays off for this model. Turn it on in Settings > Plugins > hermes-genui only "
+                    "if you want to retry.")
 GATE_FALLBACK = ("Not drawn. This model did not produce a valid advanced block. Turn off advanced rendering in "
-                 "Settings → Rendering, or fix the fields named above.")
+                 "Settings → Plugins → hermes-genui, or fix the fields named above.")
 GATE_FALLBACK_PLAIN = ("Not drawn. This model did not produce a valid advanced block. Turn off advanced rendering in "
-                       "Settings > Rendering, or fix the fields named above.")
+                       "Settings > Plugins > hermes-genui, or fix the fields named above.")
 OFF_REFUSAL = "Not drawn. " + SWITCH_OFF_PLAIN
-CAPABILITY_FAIL_TAIL = ("No block was drawn. Turn off advanced rendering in Settings > Rendering if this model keeps "
-                        "missing the contract.")
+CAPABILITY_FAIL_TAIL = ("No block was drawn. Turn off advanced rendering in Settings > Plugins > hermes-genui if "
+                        "this model keeps missing the contract.")
 
 _CONFIG = [lambda key, default=None: default]
 # Where a profile keeps the gate, beside its boards under the Hermes home (the store's pattern, without its blocks/).
