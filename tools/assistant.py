@@ -99,7 +99,7 @@ OPEN_MAX = 60
 
 def _open_lines(home: Path, now: datetime) -> str:
     """What the check is already tracking, one line each, soonest due first: its ref (to move or close it), pile,
-    title, state worked out from the date, amount, and the last thing done about it."""
+    title, state worked out from the date, amount, for a reply owed who asked and when, and the last thing done."""
     items = [i for i in memory.load_items(_blocks(home)) if i.get("status") in ("suggested", "pending")]
     if not items:
         return "No open items."
@@ -108,7 +108,10 @@ def _open_lines(home: Path, now: datetime) -> str:
     for item in items[:OPEN_MAX]:
         words = track.state(item, now.date())[1]
         last = item.get("taken") or ((item.get("history") or [{}])[-1].get("what") or "")
+        reply = item.get("pile") == "replies"  # a sent mail closes it only if it answers this sender, after this
         parts = [item.get("ref"), item.get("pile"), item.get("title"), words, item.get("amount"),
+                 f"from: {item['from']}" if reply and item.get("from") else None,
+                 f"received: {item['received']}" if reply and item.get("received") else None,
                  f"last: {last}" if last else None, "reopened by the user" if item.get("reopened_by_user") else None]
         lines.append(" · ".join(str(p) for p in parts if p))
     return "\n".join(lines)

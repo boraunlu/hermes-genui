@@ -13,8 +13,9 @@ you're already following, and you close things when the proof arrives.
 ## Steps
 
 1. **See what you're already tracking.** `assistant_open` lists every open item with its `ref`, whether it's overdue
-   or due soon, its amount and the last thing done. A later mail (a receipt, a renewal confirmation, a delivery) is
-   matched against this list.
+   or due soon, its amount and the last thing done; a reply owed also shows who asked (`from`) and when
+   (`received`). A later mail (a receipt, a renewal confirmation, a delivery, the user's reply) is matched against
+   this list.
 
 ```text
 {"tool": "assistant_open", "args": {}}
@@ -29,9 +30,9 @@ you're already following, and you close things when the proof arrives.
      that may need the user with `gmail_read`, and list the next 14 days of events with its calendar tool
      (`calendar_list_events`). The message id is each new item's `ref`.
    - **What the user sent**, only while a **replies** item is open or this run opens one (a real source): search
-     the sent mail since the last check too (Gmail: `gmail_search` with `in:sent after:<last check date>`, up to 30). The new-mail search
-     doesn't reliably include it, and a reply the user sent is the proof that closes a reply owed.
-     A sent mail never opens an item.
+     the sent mail since the last check too (Gmail: `gmail_search` with `in:sent after:<last check date>`, up to
+     30). The new-mail search doesn't reliably include it, and a reply the user sent is the proof that closes a
+     reply owed. A sent mail never opens an item.
 
 ```text
 {"tool": "assistant_inbox", "args": {}}
@@ -44,9 +45,11 @@ you're already following, and you close things when the proof arrives.
      `evidence_ref`: the id of the mail that proves it. A close changes nothing else. Amounts must match; a promo or
      an offer from the same company closes nothing. An item marked "reopened by the user" stays open unless a newer
      mail proves it.
-   - **A reply owed** closes when a sent mail answers it: sent to the person who asked, in the same thread (or with
-     the same subject after "Re:"), after their mail. Verb `Replied`, `evidence_ref` the sent mail's id. A sent mail
-     to someone else, or one that only forwards their mail, closes nothing.
+   - **A reply owed** closes when a sent mail answers it, all three true: its `to` includes the item's `from`
+     address (from step 1), it was sent after the item's `received`, and it is in the same thread or answers that
+     mail (`in_reply_to` its ref, or the same subject after "Re:"). Verb `Replied`, `evidence_ref` the sent mail's
+     id. A sent mail to someone else, even in the same thread, or one that only forwards their mail, closes nothing;
+     an item with no `from` closes only by the user.
    - **Move** an item (same ref, new `detail`, `due` or `taken`): shipped, out for delivery, a late fee added.
    - **Open** a new item with the mail's id as its `ref`. Piles:
      - **bills**: an amount and a due date.
